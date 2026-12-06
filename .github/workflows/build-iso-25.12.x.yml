@@ -40,6 +40,11 @@ on:
         options:
           - 'yes'
           - 'no'
+      custom_lan_ip:
+        description: "自定义主路由IP (如 192.168.10.1，不带/24)"
+        required: false
+        default: "192.168.100.1"
+        type: string
       enable_pppoe:
         description: "是否配置PPPoE拨号信息?"
         required: true
@@ -85,6 +90,36 @@ jobs:
           else
             echo "❎ 未启用 luci-app-store"
           fi
+
+      # 新增：生成自定义网络配置文件
+      - name: Setup Custom Network Config
+        run: |
+          mkdir -p ${{ github.workspace }}/custom
+          cat << EOF > ${{ github.workspace }}/custom/network
+          config interface 'loopback'
+              option device 'lo'
+              option proto 'static'
+              option ipaddr '127.0.0.1'
+              option netmask '255.0.0.0'
+
+          config globals 'globals'
+              option packet_steering '1'
+
+          config device
+              option name 'br-lan'
+              option type 'bridge'
+              list ports 'eth1'
+
+          config interface 'lan'
+              option device 'br-lan'
+              option proto 'static'
+              option ipaddr '${{ github.event.inputs.custom_lan_ip }}'
+              option netmask '255.255.255.0'
+
+          config interface 'wan'
+              option device 'eth0'
+              option proto 'dhcp'
+          EOF
 
       - name: ✅ 正在构建ImmortalWrt固件25.12.x
         run: |
