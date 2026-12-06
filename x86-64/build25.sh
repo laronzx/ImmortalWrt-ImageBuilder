@@ -46,13 +46,10 @@ PACKAGES="$PACKAGES luci-i18n-package-manager-zh-cn"
 # --- 磁盘与文件管理 ---
 PACKAGES="$PACKAGES luci-i18n-diskman-zh-cn"
 PACKAGES="$PACKAGES luci-i18n-filemanager-zh-cn"
-PACKAGES="$PACKAGES luci-i18n-filetransfer-zh-cn"
-PACKAGES="$PACKAGES luci-i18n-resize2fs-zh-cn"
 PACKAGES="$PACKAGES luci-i18n-base-zh-cn"
 
 # --- 网络与高级功能 (包含 WireGuard) ---
 PACKAGES="$PACKAGES luci-proto-wireguard"
-PACKAGES="$PACKAGES luci-app-wireguard"
 PACKAGES="$PACKAGES luci-app-mwan3"
 PACKAGES="$PACKAGES luci-i18n-mwan3-zh-cn"
 PACKAGES="$PACKAGES luci-app-autoreboot"
